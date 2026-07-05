@@ -1,0 +1,738 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", sans-serif;
+}
+
+body{
+    background: #000;
+    color: white;
+    overflow: hidden;
+}
+
+/* ================= NAVBAR ================= */
+
+.navbar{
+    width: 100%;
+    height: 70px;
+    background: #000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 25px;
+}
+
+.nav-left{
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.logo{
+    width: 38px;
+    cursor: pointer;
+}
+
+.icon-btn{
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: none;
+    background: #222;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+}
+
+.icon-btn img{
+    width: 22px;
+}
+
+.search-box{
+    width: 500px;
+    height: 48px;
+    background: #242424;
+    border-radius: 30px;
+    display: flex;
+    align-items: center;
+    padding: 0 18px;
+    gap: 12px;
+}
+
+.search-box img{
+    width: 22px;
+}
+
+.search-box input{
+    flex: 1;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: white;
+    font-size: 16px;
+}
+
+.search-box input::placeholder{
+    color: #b3b3b3;
+}
+
+.browse{
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.nav-right{
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.nav-right a{
+    text-decoration: none;
+    color: #b3b3b3;
+    font-weight: 600;
+    transition: .3s;
+}
+
+.nav-right a:hover{
+    color: white;
+}
+
+.signup{
+    border: none;
+    background: transparent;
+    color: #b3b3b3;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.login{
+    width: 110px;
+    height: 48px;
+    border-radius: 30px;
+    border: none;
+    background: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* ================= MAIN ================= */
+
+.container{
+    display: flex;
+    gap: 10px;
+    padding: 0 10px;
+    height: calc(100vh - 70px);
+}
+
+/* ================= LEFT ================= */
+
+.left{
+    width: 28%;
+    background: #121212;
+    border-radius: 10px;
+    padding: 18px;
+    overflow-y: auto;
+}
+
+.library-header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.library-header h2{
+    font-size: 18px;
+}
+
+.create-btn{
+    border: none;
+    background: #242424;
+    color: white;
+    padding: 10px 18px;
+    border-radius: 30px;
+    cursor: pointer;
+}
+
+.playlist-box{
+    background: #1f1f1f;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 18px;
+}
+
+.playlist-box h3{
+    margin-bottom: 10px;
+}
+
+.playlist-box p{
+    color: #b3b3b3;
+    font-size: 14px;
+    margin-bottom: 18px;
+}
+
+.playlist-box button{
+    border: none;
+    background: white;
+    color: black;
+    font-weight: bold;
+    padding: 12px 18px;
+    border-radius: 30px;
+    cursor: pointer;
+}
+
+/* ================= RIGHT ================= */
+
+.right{
+    flex: 1;
+    background: #121212;
+    border-radius: 10px;
+    padding: 25px;
+    overflow-y: auto;
+}
+
+.right h1{
+    margin-bottom: 25px;
+}
+
+/* ================= BOTTOM BANNER ================= */
+
+.bottom-banner{
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 78px;
+    background: linear-gradient(90deg,#af2896,#509bf5);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 30px;
+}
+
+.bottom-banner button{
+    border: none;
+    background: white;
+    color: black;
+    font-weight: bold;
+    padding: 15px 28px;
+    border-radius: 30px;
+    cursor: pointer;
+}
+/* ================= CARDS ================= */
+
+.card-container,
+.artist-container,
+.album-container{
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 20px;
+}
+
+.card{
+
+    background:#181818;
+
+    padding:15px;
+
+    border-radius:10px;
+
+    cursor:pointer;
+
+    transition:.35s;
+
+    position:relative;
+
+}
+
+.card:hover{
+
+    background:#282828;
+
+}
+
+.card img{
+
+    width:100%;
+
+    border-radius:8px;
+
+}
+
+.card h3{
+
+    margin-top:15px;
+
+}
+
+.card p{
+
+    color:#b3b3b3;
+
+    font-size:14px;
+
+    margin-top:8px;
+
+    line-height:22px;
+
+}
+
+.play{
+
+    width:50px;
+
+    height:50px;
+
+    background:#1ed760;
+
+    color:black;
+
+    border-radius:50%;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    font-size:20px;
+
+    position:absolute;
+
+    right:20px;
+
+    top:145px;
+
+    opacity:0;
+
+    transition:.35s;
+
+    box-shadow:0 5px 15px rgba(0,0,0,.4);
+
+}
+
+.card:hover .play{
+
+    opacity:1;
+
+    transform:translateY(-12px);
+
+}
+/* ================= POPULAR ARTISTS ================= */
+
+.section-title{
+    margin-top:40px;
+    margin-bottom:20px;
+}
+
+.artist-card{
+    padding:15px;
+    background:#181818;
+    border-radius:10px;
+    cursor:pointer;
+    transition:.3s;
+    position:relative;
+}
+
+.artist-card:hover{
+    background:#282828;
+}
+
+.artist-card img{
+    width:100%;
+    aspect-ratio:1;
+    object-fit:cover;
+    border-radius:50%;
+}
+
+.artist-card h3{
+    margin-top:15px;
+}
+
+.artist-card p{
+    margin-top:8px;
+    color:#b3b3b3;
+}
+
+.artist-card .play{
+    width:50px;
+    height:50px;
+    border-radius:50%;
+    background:#1ed760;
+    color:black;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    position:absolute;
+    right:20px;
+    top:125px;
+    opacity:0;
+    transition:.3s;
+}
+
+.artist-card:hover .play{
+    opacity:1;
+    transform:translateY(-12px);
+}
+
+/* =================== ALBUMS =================== */
+
+
+.album-card{
+
+    padding:15px;
+
+    background:#181818;
+
+    border-radius:10px;
+
+    transition:.3s;
+
+    cursor:pointer;
+
+    position:relative;
+
+}
+
+.album-card:hover{
+
+    background:#282828;
+
+}
+
+.album-card img{
+
+    width:100%;
+
+    border-radius:8px;
+
+}
+
+.album-card h3{
+
+    margin-top:15px;
+
+}
+
+.album-card p{
+
+    margin-top:8px;
+
+    color:#b3b3b3;
+
+    font-size:14px;
+
+}
+
+.album-card .play{
+
+    width:50px;
+
+    height:50px;
+
+    background:#1ed760;
+
+    border-radius:50%;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    color:black;
+
+    position:absolute;
+
+    right:20px;
+
+    top:140px;
+
+    opacity:0;
+
+    transition:.3s;
+
+}
+
+.album-card:hover .play{
+
+    opacity:1;
+
+    transform:translateY(-12px);
+
+}
+
+/* =================== RESPONSIVE =================== */
+
+@media (max-width:1100px){
+
+.search-box{
+
+display:none;
+
+}
+
+.left{
+
+display:none;
+
+}
+
+.right{
+
+width:100%;
+
+}
+
+.nav-right a{
+
+display:none;
+
+}
+
+}
+
+@media (max-width:768px){
+
+.navbar{
+
+padding:15px;
+
+}
+
+.login{
+
+width:90px;
+
+height:42px;
+
+}
+
+.card,
+
+.artist-card,
+
+.album-card{
+
+width:160px;
+
+}
+
+.bottom-banner{
+
+padding:15px;
+
+}
+
+.bottom-banner button{
+
+padding:12px 18px;
+
+}
+
+}
+
+@media (max-width:500px){
+
+.card,
+
+.artist-card,
+
+.album-card{
+
+width:100%;
+
+}
+
+.bottom-banner{
+
+display:none;
+
+}
+
+}
+/* FOOTER */
+
+.footer{
+    margin-top: 80px;
+    padding: 40px 40px 120px;
+}
+
+.footer-content{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:flex-start;
+
+}
+
+.footer-links{
+
+    display:flex;
+
+    gap:90px;
+
+}
+
+.footer-col{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:14px;
+
+}
+
+.footer-col h4{
+
+    color:white;
+
+    font-size:17px;
+
+    margin-bottom:10px;
+
+}
+
+.footer-col a{
+
+    color:#b3b3b3;
+
+    text-decoration:none;
+
+    font-size:16px;
+
+}
+
+.footer-col a:hover{
+
+    color:white;
+
+    text-decoration:underline;
+
+}
+
+.social-icons{
+
+    display:flex;
+
+    gap:15px;
+
+}
+
+.social-icons a{
+    width:42px;
+    height:42px;
+    background:#292929;
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    transition:.3s;
+}
+
+.social-icons a:hover{
+    background:#444;
+}
+
+.social-icons img{
+    width:18px;
+}
+
+.footer hr{
+    border: none;
+    border-top: 1px solid #292929;
+    margin: 50px 0 30px;
+
+}
+
+.copyright{
+    color: #b3b3b3;
+    font-size: 14px;
+    text-align: right;
+    margin-top: 35px;
+    margin-bottom: 30px; /* neeche bhi space */
+}
+.playbar{
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 90px;
+    background: #181818;
+    border-top: 1px solid #2a2a2a;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 0 25px;
+
+    z-index: 999;
+}
+
+.song-info{
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    width: 25%;
+}
+
+.song-info img{
+    width: 45px;
+}
+
+.song-info h4{
+    font-size:16px;
+}
+
+.song-info p{
+    font-size:13px;
+    color:#b3b3b3;
+}
+
+.player-controls{
+    display:flex;
+    align-items:center;
+    gap:25px;
+}
+
+.control{
+    width:22px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.play-btn{
+    width:45px;
+    background:white;
+    padding:10px;
+    border-radius:50%;
+}
+
+.control:hover{
+    transform:scale(1.1);
+}
+
+.right-controls{
+    width:25%;
+    display:flex;
+    justify-content:flex-end;
+    align-items:center;
+    gap:15px;
+}
+
+.right-controls img{
+    width:22px;
+}
+
+.volume{
+    width:130px;
+    cursor:pointer;
+}
